@@ -1,0 +1,114 @@
+{
+  "personal": {
+    "name": "Bhuvanesh Pranesh Acharya",
+    "title": "Software Development Engineer",
+    "email": "bhuvaneshcse2024@gmail.com",
+    "phone": ["+966 50 945 2199", "+91 63633 07504"],
+    "city": "Riyadh, Saudi Arabia",
+    "image": "https://drive.google.com/thumbnail?id=1WQotGnq3K1lePbx0Tx-I3Q4LZ2zVBuKJ&sz=w512",
+    "linkedin": "https://www.linkedin.com/in/bhuvanesh-p-acharya-74a2a524a/",
+    "github": "https://github.com/bhuvanesh2407"
+    
+  },
+  "email_metadata": {
+    "recipientEmail": "",
+    "recipientName": "",
+    "companyName": "",
+    "expertise": "",
+    "specificArea": "",
+    "customMessage": ""
+  },
+  "intro": {
+    "companyName": "Karaz",
+    "specificArea": "E-Commerce and Fintech Solutions in the MENA Region",
+    "expertise": "Python Programming and Backend Development with Django and Flask",
+    "customMessage": "Hey [Recipient Name]! I noticed [Company Name] is doing interesting work in [specific area]. With my background in [your expertise], I think I could contribute meaningfully to your team."
+  },
+  "metrics": [
+    {
+      "number": "2+",
+      "label": "Years of Experience"
+    },
+    {
+      "number": "18+",
+      "label": "Projects Worked On"
+    },
+    {
+    "number": "100+",
+    "label": "Engineering Hours Saved Monthly"
+    },
+    {
+    "number": "35%",
+    "label": "Latency Reduction via Architecture"
+    }
+  ],
+  "experience": [
+    {
+  "company": "Karaz Trading Company",
+  "role": "Software Development Engineer",
+  "period": "February 2025 - Present",
+  "description": "<b>Fintech Backend Design</b>: Architected a robust backend for a regional digital card ecosystem using Django and FastAPI, handling high-volume transaction logic.<br><b>Regional Payment Integration</b>: Successfully integrated MENA-specific gateways including Tabby, Tamara, and Tap, ensuring PCI-compliant transaction flows.<br><b>Automation Engineering</b>: Developed a Python/Flask engine to sync real-time sales data from Noon.com to Dafater ERP, eliminating 99% of manual entry errors.<br><b>Identity Management</b>: Implemented Keycloak and OAuth 2.0 for secure, centralized authentication across multi-tenant fintech modules.<br><b>Performance Optimization</b>: Reduced API latency by 35% through strategic architectural improvements and database indexing."
+}
+,
+    {
+      "company": "Knobly Consulting LLP",
+      "role": "Full Stack Developer",
+      "period": "April 2024 - Jan 2025",
+      "description": "<b>Microservices Architecture</b>: Designed and implemented a scalable service-oriented architecture using PHP, building independent services for engagement, profiles, and streaming.<br><b>Social Media Core Services</b>:<br>&emsp;<b>Engagement Service</b>: Built isolated microservices for Like, Comment, Bookmark, and Share.<br>&emsp;<b>Follower Graph</b>: Created a dedicated User Relationship Mapping service for follower management.<br><b>AI Posting Service</b>: Integrated OpenAI API to automatically generate and optimize post content, increasing user engagement metrics by 35%.<br><b>High Performance</b>: Leveraged gRPC and Redis to reduce inter-service communication latency and ensure high availability for 10,000+ daily feeds.<br><b>Media Pipeline</b>: Developed video handling and validation services utilizing FFmpeg and RTMP protocols for content streaming."
+    },
+    {
+      "company": "Prime Group Technolgies",
+      "role": "Software Developing Intern",
+      "period": "January 2024 - March 2024",
+      "description": "<b>Full-Stack Development & Performance</b>: Spearheaded the end-to-end design and development of the official portfolio website (Next.js/React), achieving a 90+ Google PageSpeed score and ensuring 100% responsiveness across all device types.<br><b>Cloud Infrastructure & Security</b>: Orchestrated the deployment and global delivery of web assets using AWS Amplify and Route 53, implementing SSL/TLS encryption to ensure secure, high-availability hosting with 99.9% uptime.<br><b>Enterprise Communications</b>: Architected and configured a domain-based mailing infrastructure via Amazon WorkMail (SMTP), facilitating secure organizational communication and streamlining AWS integration for 50+ employee accounts."
+    }
+  ],
+  "stack": [
+    "Python",
+    "Django",
+    "Flask",
+    "HTML",
+    "CSS",
+    "Javascript (JQuery, ES6)",
+    "MySQL",
+    "AWS",
+    "Nginx",
+    "Apache",
+    "Docker",
+    "Kubernetes",
+    "Git",
+    "GitLab CI/CD",
+    "Linux",
+    "OAuth",
+    "REST APIs",
+    "Agile Methodologies",
+    "Many More +"
+  ],
+  "featured": [
+  {
+    "name":"Karaz Cards - Fintech Platform",
+    "description":"Developed a high-concurrency fintech platform using <strong>Django</strong> and <strong>MySQL</strong> to manage the full lifecycle of digital vouchers. I engineered a custom state machine for complex approval workflows and integrated regional payment gateways (Tabby, Tamara, Tap) to facilitate secure, real-time transactions for over 10,000+ daily users."
+  },
+  {
+    "name":"Marketplace-to-ERP Automation Sync",
+    "description":"Built an automation engine using <strong>Python</strong> and <strong>Django Rest Framework</strong> to synchronize real-time sales and procurement data between global marketplaces and internal ERP systems. By implementing asynchronous polling and complex data mapping, I eliminated 99% of manual entry errors and reduced operational overhead by approximately 160 hours per month."
+  },
+  {
+    "name":"Knobly Social Media Engine",
+    "description":"Architected and implemented a high-performance service-oriented architecture for the <strong>Knobly</strong> social platform, delivering independent backend microservices for engagement, follow-graph management, and real-time streaming. I integrated <strong>OpenAI APIs</strong> to power an automated AI-assisted posting engine and utilized <strong>gRPC</strong> and <strong>event-driven workflows</strong> to ensure low-latency service communication. Additionally, I secured the platform by implementing <strong>OAuth 2.0</strong> (Google, Meta, LinkedIn) for cross-platform authentication, maintaining high observability and 99.9% uptime for thousands of concurrent users.",
+    "link": "https://knoblycream.com"
+  },
+  {
+    "name": "Prime Group Technologies Official Website",
+    "description": "Architected and deployed the official enterprise platform for <strong>Prime Group Technologies</strong> using a <strong>Django</strong> backend and <strong>React</strong> frontend. I established a high-availability infrastructure on <strong>AWS</strong>, leveraging Route 53 for DNS management and SES/SNS for automated corporate communications, while achieving a 90+ Google PageSpeed score through advanced asset optimization and server-side performance tuning.",
+    "link": "https://primegrps.com"
+  }
+
+
+
+],
+  "cta": {
+    "headline": "Open to exploring opportunities where I can make an impact.",
+    "buttonText": "Reach Out"
+  }
+}

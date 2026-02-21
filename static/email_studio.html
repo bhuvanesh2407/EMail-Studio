@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Template Studio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 350px;
+            background: #ffffff;
+            border-right: 1px solid #e5e7eb;
+            padding: 30px;
+            overflow-y: auto;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #000;
+            letter-spacing: -0.5px;
+        }
+
+        .form-section {
+            margin-bottom: 25px;
+        }
+
+        .form-section label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-section input,
+        .form-section textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-section input:focus,
+        .form-section textarea:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .form-section textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-preview {
+            background-color: #e0e7ff;
+            color: #4f46e5;
+        }
+
+        .btn-preview:hover {
+            background-color: #c7d2fe;
+        }
+
+        .btn-send {
+            background-color: #000;
+            color: #fff;
+        }
+
+        .btn-send:hover {
+            background-color: #1f2937;
+        }
+
+        .btn-send:disabled {
+            background-color: #d1d5db;
+            cursor: not-allowed;
+        }
+
+        .preview-section {
+            flex: 1;
+            background-color: #fafbfc;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .email-frame {
+            background: #ffffff;
+            width: 100%;
+            max-width: 650px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #9ca3af;
+        }
+
+        .status-message {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .status-message.success {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            display: block;
+        }
+
+        .status-message.error {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            display: block;
+        }
+
+        .info-box {
+            background-color: #f0f4ff;
+            border-left: 4px solid #4f46e5;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #374151;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .data-info {
+            background-color: #f3f4f6;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 15px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .data-info strong {
+            color: #374151;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                max-height: 40vh;
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+            }
+
+            .preview-section {
+                max-height: 60vh;
+            }
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar - Form Section -->
+        <div class="sidebar">
+            <h1>Email Studio</h1>
+
+            <div class="info-box">
+                ℹ️ Fill in the recipient details and click "Preview" to see the email, then "Send" to deliver it.
+            </div>
+
+            <div class="status-message" id="statusMessage"></div>
+
+            <form id="emailForm">
+                <!-- Recipient Email -->
+                <div class="form-section">
+                    <label for="recipientEmail">Recipient Email *</label>
+                    <input type="email" id="recipientEmail" name="recipientEmail" placeholder="user@example.com"
+                        required>
+                </div>
+
+                <!-- Recipient Name (Optional) -->
+                <div class="form-section">
+                    <label for="recipientName">Recipient Name (Optional)</label>
+                    <input type="text" id="recipientName" name="recipientName" placeholder="e.g., John Doe">
+                </div>
+
+                <!-- Company Name (Optional)-->
+                <div class="form-section">
+                    <label for="companyName">Company Name (Optional)</label>
+                    <input type="text" id="companyName" name="companyName" placeholder="e.g., Acme Inc.">
+                </div>
+
+                <!-- Specific Area (Optional) -->
+                <div class="form-section">
+                    <label for="specificArea">Specific Area (Optional)</label>
+                    <input type="text" id="specificArea" name="specificArea"
+                        placeholder="e.g., E-Commerce and Fintech Solutions in the MENA Region">
+                </div>
+
+                <!-- Expertise in (Optional)-->
+                <div class="form-section">
+                    <label for="expertise">Expertise in (Optional)</label>
+                    <input type="text" id="expertise" name="expertise" placeholder="e.g., Full Stack Development">
+                </div>
+
+                <!-- Subject -->
+                <div class="form-section">
+                    <label for="subject">Email Subject Line *</label>
+                    <input type="text" id="subject" name="subject" placeholder="e.g., Let's Connect!"
+                        value="Let's Connect!" required>
+                </div>
+
+                <span style="position:relative;display:inline-block;cursor:pointer;"
+                    onmouseover="this.querySelector('.tt').style.visibility='visible'"
+                    onmouseout="this.querySelector('.tt').style.visibility='hidden'">
+                    ℹ️<span class="tt"
+                        style="visibility:hidden;position:absolute;bottom:125%;left:50%;transform:translateX(-50%);background:#333;color:white;padding:8px;border-radius:4px;white-space:nowrap;z-index:10;">
+                        Your info here
+                    </span>
+                </span>
+
+                <!-- Custom Message (Optional) -->
+                <div class="form-section">
+                    <label for="customMessage">Add Custom Message (Optional)</label>
+                    <textarea id="customMessage" name="customMessage" placeholder="Add a personalized note at the top of the email...">Hey [Recipient Name]! I noticed [Company Name] is doing interesting work in [specific area]. With my background in [your expertise], I think I could contribute meaningfully to your team.</textarea>
+                </div>
+
+                <!-- Analytics Base URL (Optional) -->
+                <div class="form-section">
+                    <label for="analyticsUrl">Analytics URL (Optional)</label>
+                    <input type="url" id="analyticsUrl" name="analyticsUrl" placeholder="https://yourserver.com/track"
+                        title="Leave empty to disable analytics. Include /track endpoint.">
+                    <div style="font-size: 11px; color: #6b7280; margin-top: 4px;">
+                        Tracks email opens and link clicks. Must be your server endpoint.
+                    </div>
+                </div>
+
+                <!-- Data Info -->
+                <div class="form-section">
+                    <label>Resume Data Loaded</label>
+                    <div class="data-info" id="dataInfo">
+                        Loading...
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="button" class="btn-preview" id="previewBtn">👁️ Preview</button>
+                    <button type="button" class="btn-preview" id="previewNewPageBtn">Preview in New Page</button>
+
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn-reset" id="resetBtn">🔄 Reset Form</button>
+                    <button type="submit" class="btn-send" id="sendBtn">📤 Send Email</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="preview-section">
+            <div class="email-frame" id="emailPreview">
+                <div class="loading">Loading email preview...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+
+            // Load initial data
+            function loadData() {
+                $.ajax({
+                    url: '/api/data',
+                    method: 'GET',
+                    dataType: 'json',
+                    success: function (data) {
+                        const personal = data.personal;
+
+                        const infoHTML = `
+                        <strong>Name:</strong> ${personal.name}<br>
+                        <strong>Email:</strong> ${personal.email}<br>
+                        <strong>Experience:</strong> ${data.experience.length} positions<br>
+                        <strong>Skills:</strong> ${data.stack.length} technologies
+                    `;
+
+                        $('#dataInfo').html(infoHTML);
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Error loading data:', error);
+                        $('#dataInfo').html('<span style="color: #dc2626;">Error loading data</span>');
+                    }
+                });
+            }
+
+            // Preview email
+            function previewEmail() {
+                let recipientEmail = $('#recipientEmail').val();
+                let analyticsUrl = $('#analyticsUrl').val();
+                let recipientName = $('#recipientName').val();
+                let companyName = $('#companyName').val();
+                let customMessage = $('#customMessage').val();
+                let expertise = $('#expertise').val();
+                let specificArea = $('#specificArea').val();
+
+                if (!recipientEmail) {
+                    showStatus('Please enter a recipient email address', 'error');
+                    return;
+                }
+
+                showStatus('Generating preview...', 'loading');
+
+                let previewUrl = '/preview?email=' + encodeURIComponent(recipientEmail);
+                if (analyticsUrl) {
+                    previewUrl += '&analytics_base_url=' + encodeURIComponent(analyticsUrl);
+                }
+                if (recipientName) {
+                    previewUrl += '&recipient_name=' + encodeURIComponent(recipientName);
+                }
+                if (companyName) {
+                    previewUrl += '&company_name=' + encodeURIComponent(companyName);
+                }
+                if (expertise) {
+                    previewUrl += '&expertise=' + encodeURIComponent(expertise);
+                }
+                if (customMessage) {
+                    previewUrl += '&custom_message=' + encodeURIComponent(customMessage);
+                }
+                if (specificArea) {
+                    previewUrl += '&specific_area=' + encodeURIComponent(specificArea);
+                }
+
+                $.ajax({
+                    url: previewUrl,
+                    method: 'GET',
+                    success: function (html) {
+                        $('#emailPreview').html(html);
+
+                        showStatus(
+                            'Preview rendered successfully' + (analyticsUrl ? ' (with analytics)' : ''),
+                            'success'
+                        );
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Error:', error);
+                        showStatus('Error generating preview: ' + error, 'error');
+                    }
+                });
+            }
+
+            // Preview in new page
+            function previewInNewPage() {
+                let recipientEmail = $('#recipientEmail').val();
+                let analyticsUrl = $('#analyticsUrl').val();
+                let recipientName = $('#recipientName').val();
+                let companyName = $('#companyName').val();
+                let customMessage = $('#customMessage').val();
+                let expertise = $('#expertise').val();
+                let specificArea = $('#specificArea').val();
+
+                if (!recipientEmail) {
+                    showStatus('Please enter a recipient email address', 'error');
+                    return;
+                }
+
+                let previewUrl = '/preview?email=' + encodeURIComponent(recipientEmail);
+                if (analyticsUrl) {
+                    previewUrl += '&analytics_base_url=' + encodeURIComponent(analyticsUrl);
+                }
+                if (recipientName) {
+                    previewUrl += '&recipient_name=' + encodeURIComponent(recipientName);
+                }
+                if (expertise) {
+                    previewUrl += '&expertise=' + encodeURIComponent(expertise);
+                }
+                if (companyName) {
+                    previewUrl += '&company_name=' + encodeURIComponent(companyName);
+                }
+                if (customMessage) {
+                    previewUrl += '&custom_message=' + encodeURIComponent(customMessage);
+                }
+                if (specificArea) {
+                    previewUrl += '&specific_area=' + encodeURIComponent(specificArea);
+                }
+
+
+                window.open(previewUrl, '_blank');
+            }
+
+            // Send email
+            function sendEmail(e) {
+                e.preventDefault();
+
+                const recipientEmail = $('#recipientEmail').val();
+                const subject = $('#subject').val();
+                const customMessage = $('#customMessage').val();
+                const analyticsUrl = $('#analyticsUrl').val();
+
+                if (!recipientEmail) {
+                    showStatus('Please enter a recipient email address', 'error');
+                    return;
+                }
+
+                const $sendBtn = $('#sendBtn');
+                $sendBtn.prop('disabled', true);
+
+                showStatus('Sending email...', 'loading');
+
+                const payload = {
+                    email: recipientEmail,
+                    subject: subject,
+                    custom_message: customMessage
+                };
+
+                if (analyticsUrl) {
+                    payload.analytics_base_url = analyticsUrl;
+                }
+
+                $.ajax({
+                    url: '/api/send-email',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(payload),
+                    dataType: 'json',
+                    success: function (data) {
+
+                        if (data.success) {
+                            showStatus(
+                                '✓ Email sent successfully to ' + recipientEmail +
+                                (analyticsUrl ? ' (tracking enabled)' : ''),
+                                'success'
+                            );
+
+                            // Clear form
+                            $('#emailForm')[0].reset();
+                            $('#subject').val("Let's Connect!");
+
+                            if (analyticsUrl) {
+                                $('#analyticsUrl').val(analyticsUrl);
+                            }
+
+                            setTimeout(function () {
+                                previewEmail();
+                            }, 1000);
+
+                        } else {
+                            showStatus('Error: ' + data.message, 'error');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Error:', error);
+                        showStatus('Error sending email: ' + error, 'error');
+                    },
+                    complete: function () {
+                        $sendBtn.prop('disabled', false);
+                    }
+                });
+            }
+
+            // Show status message
+            function showStatus(message, type) {
+                const $statusEl = $('#statusMessage');
+                $statusEl.text(message);
+                $statusEl.attr('class', 'status-message ' + type);
+
+                if (type !== 'loading') {
+                    setTimeout(function () {
+                        $statusEl.attr('class', 'status-message');
+                    }, 5000);
+                }
+            }
+
+            // Events
+            $('#emailForm').on('submit', sendEmail);
+            $('#previewBtn').on('click', previewEmail);
+            $('#previewNewPageBtn').on('click', previewInNewPage);
+
+            $('#resetBtn').on('click', function () {
+                $('#emailForm')[0].reset();
+                $('#subject').val("Let's Connect!");
+                $('#analyticsUrl').val('');
+                $('#emailPreview').html('<div class="loading">Email preview reset. Enter details and click "Preview".</div>');
+                $('#dataInfo').html('Loading...');
+                $('#customMessage').val("Hey [Recipient Name]! I noticed [Company Name] is doing interesting work in [specific area]. With my background in [your expertise], I think I could contribute meaningfully to your team.");
+            });
+
+            // Load data on page load
+            loadData();
+
+            // Auto preview on email input
+            let previewTimeout;
+            $('#recipientEmail').on('input', function () {
+                clearTimeout(previewTimeout);
+                if ($(this).val()) {
+                    previewTimeout = setTimeout(function () {
+                        previewEmail();
+                    }, 500);
+                }
+            });
+
+        });
+    </script>
+</body>
+
+</html>
