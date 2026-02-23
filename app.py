@@ -39,8 +39,9 @@ def preview():
         expertise = request.args.get('expertise','')
         custom_message = request.args.get('custom_message','')
         specific_area = request.args.get('specific_area','')
+        preview_mode = True
         
-        html = email_manager.get_template_html(recipient_email, email_subject, recipient_name, company_name, specific_area, expertise, custom_message)
+        html = email_manager.get_template_html(recipient_email, email_subject, recipient_name, company_name, specific_area, expertise, custom_message, preview_mode)
         return html
     except Exception as e:
         print(f"Error generating preview: {e}")

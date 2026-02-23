@@ -46,7 +46,7 @@ class EmailManager:
             # Create deterministic ID from email hash
             return hashlib.sha256(recipient_email.encode()).hexdigest()[:16]
     
-    def get_template_html(self, recipient_email: Optional[str] = None, email_subject: Optional[str] = None, recipient_name: Optional[str] = None, company_name: Optional[str] = None,specific_area: Optional[str] = None, expertise: Optional[str] = None, custom_message: Optional[str] = None) -> str:
+    def get_template_html(self, recipient_email: Optional[str] = None, email_subject: Optional[str] = None, recipient_name: Optional[str] = None, company_name: Optional[str] = None,specific_area: Optional[str] = None, expertise: Optional[str] = None, custom_message: Optional[str] = None, preview_mode: bool = False) -> str:
         """Get rendered HTML template
         
         Args:
@@ -78,7 +78,7 @@ class EmailManager:
             data['email_metadata']['customMessage'] = custom_message
         # Generate tracking ID from recipient email if analytics enabled
         tracking_id = self.generate_tracking_id(recipient_email) if self.config.analytics_url and recipient_email else None
-        template = EmailTemplate(data, self.config.analytics_url, tracking_id, recipient_email, email_subject)
+        template = EmailTemplate(data, self.config.analytics_url, tracking_id, recipient_email, email_subject, preview_mode)
         return template.generate()
     
     def get_data(self) -> Dict[str, Any]:

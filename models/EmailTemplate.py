@@ -13,12 +13,13 @@ class EmailTemplate:
         'metric_card': 'background: #f3f4f6; padding: 16px; border-radius: 8px; text-align: center;'
     }
     
-    def __init__(self, data: Dict[str, Any], analytics_url: Optional[str] = None, tracking_id: Optional[str] = None, recipient_email: Optional[str] = None, email_subject: Optional[str] = None):
+    def __init__(self, data: Dict[str, Any], analytics_url: Optional[str] = None, tracking_id: Optional[str] = None, recipient_email: Optional[str] = None, email_subject: Optional[str] = None, preview_mode: bool = False):
         self.data = data
         self.analytics_url = analytics_url
         self.tracking_id = tracking_id
         self.recipient_email = recipient_email
         self.email_subject = email_subject
+        self.preview_mode = preview_mode
     
     def _build_metrics_html(self) -> str:
         """Generate metrics section HTML"""
@@ -116,6 +117,9 @@ class EmailTemplate:
         if not self.analytics_url or not self.recipient_email or not self.email_subject:
             return ''
         
+        if self.preview_mode:
+            return ''
+        
         # Build tracking URL for email open event
         # final_url can be any reference URL - using email open as the reference
         encoded_subject = quote(self.email_subject, safe='')
@@ -139,6 +143,9 @@ class EmailTemplate:
         """
         if not self.analytics_url or not self.recipient_email or not self.email_subject:
             return url
+        
+        if self.preview_mode:
+            return ''
         
         # Encode subject and original URL
         encoded_subject = quote(self.email_subject, safe='')
